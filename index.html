@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorting Algorithm Visualizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Sorting Algorithm Visualizer</h1>
+    <p class="subtitle">Watch algorithms sort in real time</p>
+  </header>
+
+  <div class="controls">
+    <div class="control-group">
+      <label for="algorithm">Algorithm</label>
+      <select id="algorithm">
+        <option value="bubble">Bubble Sort</option>
+        <option value="insertion">Insertion Sort</option>
+        <option value="selection">Selection Sort</option>
+        <option value="merge">Merge Sort</option>
+        <option value="quick">Quick Sort</option>
+        <option value="heap">Heap Sort</option>
+        <option value="shell">Shell Sort</option>
+        <option value="radix">Radix Sort</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="size">Array Size: <span id="size-val">50</span></label>
+      <input type="range" id="size" min="10" max="120" value="50">
+    </div>
+
+    <div class="control-group">
+      <label for="speed">Speed: <span id="speed-val">Medium</span></label>
+      <input type="range" id="speed" min="1" max="5" value="3">
+    </div>
+
+    <div class="control-group">
+      <label for="preset">Preset</label>
+      <select id="preset">
+        <option value="random">Random</option>
+        <option value="nearly">Nearly Sorted</option>
+        <option value="reversed">Reversed</option>
+        <option value="few-unique">Few Unique Values</option>
+      </select>
+    </div>
+
+    <div class="icon-btns">
+      <button id="soundBtn" class="icon-btn active" title="Toggle sound">🔊</button>
+      <button id="stepModeBtn" class="icon-btn" title="Step-by-step mode">👣</button>
+    </div>
+
+    <div class="buttons">
+      <button id="randomize">Randomize</button>
+      <button id="nextStep" class="hidden btn-step">Next Step</button>
+      <button id="start">Sort</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span class="stat-label">Comparisons</span><strong id="comparisons">0</strong></div>
+    <div class="stat"><span class="stat-label">Swaps</span><strong id="swaps">0</strong></div>
+    <div class="stat"><span class="stat-label">Time</span><strong id="time">0.00s</strong></div>
+  </div>
+
+  <div class="visualizer" id="visualizer"></div>
+
+  <div class="legend">
+    <span class="legend-item"><span class="dot default"></span>Unsorted</span>
+    <span class="legend-item"><span class="dot comparing"></span>Comparing</span>
+    <span class="legend-item"><span class="dot swapping"></span>Swapping</span>
+    <span class="legend-item"><span class="dot pivot"></span>Pivot</span>
+    <span class="legend-item"><span class="dot sorted"></span>Sorted</span>
+  </div>
+
+  <div class="info-card">
+    <div id="algo-info"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
